@@ -1,0 +1,38 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.logo-icon {
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 8px rgba(42, 111, 111, 0.25));
+}
+
+.logo__wordmark {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.logo__travel {
+  color: var(--color-ink);
+}
+
+.logo__hub {
+  color: var(--color-coral);
+}
+
+.logo--footer .logo__travel {
+  color: var(--color-white);
+}
+
+.logo--footer .logo__hub {
+  color: var(--color-gold);
+}
+
+.logo--footer .logo-icon {
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+}

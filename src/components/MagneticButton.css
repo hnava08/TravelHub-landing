@@ -1,0 +1,44 @@
+.magnetic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  font: inherit;
+  transition: transform 0.15s ease-out, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.magnetic-btn.btn-primary {
+  background: linear-gradient(135deg, var(--color-coral), #e07a5f, var(--color-gold));
+  background-size: 200% 200%;
+  color: var(--color-white);
+  box-shadow: 0 8px 24px rgba(212, 101, 74, 0.35);
+  animation: btnGradient 4s ease infinite;
+}
+
+.magnetic-btn.btn-primary:hover {
+  box-shadow: 0 12px 32px rgba(212, 101, 74, 0.45);
+}
+
+.magnetic-btn.btn-secondary {
+  background: var(--color-white);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-border);
+}
+
+.magnetic-btn.btn-secondary:hover {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+
+.magnetic-btn.navbar__cta {
+  background: var(--color-teal-dark);
+  color: var(--color-white);
+  box-shadow: 0 6px 20px rgba(31, 84, 84, 0.35);
+}
+
+.magnetic-btn.navbar__cta:hover {
+  background: var(--color-teal);
+  box-shadow: 0 8px 24px rgba(31, 84, 84, 0.45);
+}

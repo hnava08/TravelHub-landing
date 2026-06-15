@@ -1,0 +1,53 @@
+.floating-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-particles__dot {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  animation: particleRise linear infinite;
+  opacity: 0.6;
+}
+
+.floating-particles__dot--teal {
+  background: var(--color-teal);
+  box-shadow: 0 0 12px rgba(42, 111, 111, 0.6);
+}
+
+.floating-particles__dot--coral {
+  background: var(--color-coral);
+  box-shadow: 0 0 12px rgba(212, 101, 74, 0.6);
+}
+
+.floating-particles__dot--gold {
+  background: var(--color-gold);
+  box-shadow: 0 0 12px rgba(201, 162, 39, 0.6);
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-110vh) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-particles {
+    display: none;
+  }
+}

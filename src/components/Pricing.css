@@ -1,0 +1,231 @@
+.pricing {
+  position: relative;
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+.pricing__bg-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pricing__shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation: pricingShape 12s ease-in-out infinite;
+}
+
+.pricing__shape--1 {
+  width: 300px;
+  height: 300px;
+  top: 10%;
+  right: -5%;
+  background: rgba(212, 101, 74, 0.4);
+}
+
+.pricing__shape--2 {
+  width: 260px;
+  height: 260px;
+  bottom: 15%;
+  left: -5%;
+  background: rgba(42, 111, 111, 0.35);
+  animation-delay: -6s;
+}
+
+@keyframes pricingShape {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -15px) scale(1.1); }
+}
+
+.pricing__card--teal:not(.pricing__card--highlighted) {
+  border-top: 3px solid var(--color-teal);
+}
+
+.pricing__card--coral:not(.pricing__card--highlighted) {
+  border-top: 3px solid var(--color-coral);
+}
+
+.pricing__card--gold:not(.pricing__card--highlighted) {
+  border-top: 3px solid var(--color-gold);
+}
+
+.pricing__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.pricing__header .section-subtitle {
+  margin-inline: auto;
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 3rem;
+}
+
+.pricing__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-cream);
+  transition: box-shadow 0.25s ease;
+}
+
+.pricing__card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.pricing__card--highlighted {
+  background: var(--color-teal-dark);
+  color: var(--color-white);
+  border-color: var(--color-teal-dark);
+  box-shadow: var(--shadow-lg);
+}
+
+.pricing__card--glow {
+  animation: pricingGlow 3s ease-in-out infinite;
+}
+
+@keyframes pricingGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(201, 162, 39, 0.4),
+      0 16px 48px rgba(31, 84, 84, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(212, 101, 74, 0.55),
+      0 20px 56px rgba(212, 101, 74, 0.35);
+  }
+}
+
+.pricing__badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.35rem 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  border-radius: 999px;
+}
+
+.pricing__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.pricing__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.pricing__currency {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.pricing__amount {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.pricing__period {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-left: 0.35rem;
+}
+
+.pricing__description {
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.85;
+}
+
+.pricing__features {
+  list-style: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.pricing__features li {
+  font-size: 0.88rem;
+  padding-left: 1.35rem;
+  position: relative;
+}
+
+.pricing__features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--color-teal);
+}
+
+.pricing__card--highlighted .pricing__features li::before {
+  color: var(--color-gold);
+}
+
+.pricing__cta {
+  width: 100%;
+}
+
+.pricing__card--highlighted .btn-secondary {
+  background: var(--color-white);
+}
+
+.pricing__banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.pricing__banner img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.pricing__banner figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(transparent, rgba(28, 43, 45, 0.85));
+  color: var(--color-white);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .pricing__card--highlighted {
+    box-shadow: var(--shadow-md);
+  }
+}

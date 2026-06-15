@@ -1,0 +1,24 @@
+.section-divider {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-teal),
+    var(--color-coral),
+    var(--color-gold),
+    var(--color-teal)
+  );
+  background-size: 300% 100%;
+  animation: dividerSlide 8s linear infinite;
+}
+
+@keyframes dividerSlide {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-divider {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}

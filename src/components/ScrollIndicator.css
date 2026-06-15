@@ -1,0 +1,27 @@
+.scroll-indicator {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.scroll-indicator__chevron {
+  font-size: 1.1rem;
+  color: var(--color-teal);
+}
+
+@media (max-width: 960px) {
+  .scroll-indicator {
+    display: none;
+  }
+}
