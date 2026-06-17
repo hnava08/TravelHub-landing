@@ -1,3 +1,7 @@
+.magnetic-btn-wrap {
+  display: inline-flex;
+}
+
 .magnetic-btn {
   display: inline-flex;
   align-items: center;

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { modalContent, modalOverlay } from '../motion/variants';
+import { siteImages } from '../config/siteImages';
 import './Modal.css';
 
 export default function Modal({ isOpen, onClose }) {
@@ -58,7 +59,7 @@ export default function Modal({ isOpen, onClose }) {
             </button>
             <figure className="modal__figure">
               <img
-                src="/images/sections/modal.jpg"
+                src={siteImages.modal}
                 alt="Viajero registrado exitosamente en TravelHub"
                 width={600}
                 height={320}

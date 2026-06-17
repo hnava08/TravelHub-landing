@@ -3,12 +3,16 @@ import FloatingOrbs from './FloatingOrbs';
 import FloatingParticles from './FloatingParticles';
 import MagneticButton from './MagneticButton';
 import ScrollIndicator from './ScrollIndicator';
-import { scrollToSection } from '../utils/navigation';
+import { useI18n } from '../context/I18nContext';
+import { saveSelectedPlan, scrollToSection } from '../utils/navigation';
+import { siteImages } from '../config/siteImages';
 import { heroItem, staggerContainer } from '../motion/variants';
 import './Hero.css';
 
 export default function Hero() {
+  const { t } = useI18n();
   const shouldReduceMotion = useReducedMotion();
+  const hero = t('landing.hero');
 
   return (
     <section className="hero" id="inicio">
@@ -24,49 +28,48 @@ export default function Hero() {
           variants={staggerContainer(0.1, 0.2)}
         >
           <motion.span className="hero__badge" variants={heroItem}>
-            SaaS para turismo
+            {hero.badge}
           </motion.span>
 
           <motion.h1 className="hero__title" variants={heroItem}>
-            Deja de planear tu viaje en{' '}
-            <span className="hero__title-accent">12 pestañas distintas</span>
+            {hero.titleBefore}{' '}
+            <span className="hero__title-accent">{hero.titleAccent}</span>
           </motion.h1>
 
           <motion.p className="hero__subtitle" variants={heroItem}>
-            TravelHub unifica atractivos, mapas, horarios y reservas en un solo
-            itinerario inteligente. Planifica rutas optimizadas y comparte tu viaje
-            con quien quieras.
+            {hero.subtitle}
           </motion.p>
 
           <motion.div className="hero__actions" variants={heroItem}>
             <MagneticButton
-              href="#registro"
+              to="/registro"
               className="btn btn-primary"
-              onClick={(e) => scrollToSection(e, '#registro', { plan: 'freemium' })}
+              newTab
+              onClick={() => saveSelectedPlan('freemium')}
             >
-              Inicia tu prueba gratis
+              {hero.ctaTry}
             </MagneticButton>
             <MagneticButton
               href="#funcionalidades"
               className="btn btn-secondary"
               onClick={(e) => scrollToSection(e, '#funcionalidades')}
             >
-              Ver cómo funciona
+              {hero.ctaHow}
             </MagneticButton>
           </motion.div>
 
           <motion.ul className="hero__stats" aria-label="Métricas destacadas" variants={heroItem}>
             <li>
-              <strong>3–6 h</strong>
-              <span>ahorro en planificación</span>
+              <strong>{hero.stat1Val}</strong>
+              <span>{hero.stat1Label}</span>
             </li>
             <li>
-              <strong>1 panel</strong>
-              <span>mapa + rutas + reservas</span>
+              <strong>{hero.stat2Val}</strong>
+              <span>{hero.stat2Label}</span>
             </li>
             <li>
-              <strong>ES / EN</strong>
-              <span>contenido multilingüe</span>
+              <strong>{hero.stat3Val}</strong>
+              <span>{hero.stat3Label}</span>
             </li>
           </motion.ul>
         </motion.div>
@@ -79,8 +82,8 @@ export default function Hero() {
         >
           <figure className="hero__photo">
             <img
-              src="/images/sections/hero.jpg"
-              alt="Viajero planificando un destino con mapa y cuaderno"
+              src={siteImages.hero}
+              alt={hero.photoAlt}
               width={800}
               height={600}
               loading="eager"
@@ -90,7 +93,7 @@ export default function Hero() {
 
           <motion.aside
             className="hero__mockup"
-            aria-label="Vista previa del panel TravelHub"
+            aria-label={hero.mockupAria}
             animate={shouldReduceMotion ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           >
@@ -98,23 +101,23 @@ export default function Hero() {
               <span className="hero__mockup-dot" />
               <span className="hero__mockup-dot" />
               <span className="hero__mockup-dot" />
-              <span>Mi itinerario · Santa Cruz</span>
+              <span>{hero.mockupHeader}</span>
             </header>
             <div className="hero__mockup-body">
               <div className="hero__mockup-day">
-                <p className="hero__mockup-label">Día 1 · Centro histórico</p>
+                <p className="hero__mockup-label">{hero.mockupDay}</p>
                 <ul>
                   <li>
                     <span className="hero__mockup-pin">1</span>
-                    Plaza 24 de Septiembre · 09:00
+                    {hero.mockupStop1}
                   </li>
                   <li>
                     <span className="hero__mockup-pin">2</span>
-                    Catedral Metropolitana · 11:30
+                    {hero.mockupStop2}
                   </li>
                   <li>
                     <span className="hero__mockup-pin">3</span>
-                    Mercado Los Pozos · 14:00
+                    {hero.mockupStop3}
                   </li>
                 </ul>
               </div>

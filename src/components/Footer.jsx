@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AppEntryLink from './AppEntryLink';
 import Logo from './Logo';
 import LegalModal from './LegalModal';
 import './Footer.css';
@@ -50,7 +51,9 @@ export default function Footer() {
             <ul>
               <li><a href="#funcionalidades">Funcionalidades</a></li>
               <li><a href="#precios">Precios</a></li>
-              <li><a href="#registro">Registro</a></li>
+              <li><AppEntryLink to="/login">Iniciar sesión</AppEntryLink></li>
+              <li><AppEntryLink to="/registro">Registrarse</AppEntryLink></li>
+              <li><a href="#contacto">Contacto</a></li>
             </ul>
           </nav>
         </div>

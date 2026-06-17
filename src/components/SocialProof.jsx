@@ -1,5 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { useI18n } from '../context/I18nContext';
 import Reveal from './Reveal';
+import { siteImages } from '../config/siteImages';
 import './SocialProof.css';
 
 const metrics = [
@@ -15,7 +17,7 @@ const testimonials = [
       'Antes armaba mi ruta en Excel y WhatsApp. Con TravelHub organicé 5 días en Santa Cruz en una tarde, con mapa y reservas listas.',
     name: 'Camila R.',
     role: 'Turista · Argentina',
-    avatar: '/images/testimonials/camila.jpg',
+    avatar: siteImages.avatars.camila,
     accent: 'coral',
   },
   {
@@ -23,7 +25,7 @@ const testimonials = [
       'Como operador local, ahora mis tours aparecen en itinerarios oficiales del destino. La visibilidad subió sin invertir en un portal propio.',
     name: 'Marco V.',
     role: 'Guía certificado · Bolivia',
-    avatar: '/images/testimonials/marco.jpg',
+    avatar: siteImages.avatars.marco,
     accent: 'teal',
   },
   {
@@ -31,12 +33,14 @@ const testimonials = [
       'El panel DMO nos permitió publicar rutas gastronómicas y culturales verificadas. Los visitantes llegan mejor informados y más satisfechos.',
     name: 'Lucía M.',
     role: 'Oficina de Turismo · Santa Cruz',
-    avatar: '/images/testimonials/lucia.jpg',
+    avatar: siteImages.avatars.lucia,
     accent: 'gold',
   },
 ];
 
 export default function SocialProof() {
+  const { t } = useI18n();
+  const section = t('landing.social');
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -46,8 +50,8 @@ export default function SocialProof() {
 
       <div className="container">
         <Reveal className="social-proof__header" as="header">
-          <span className="section-label">Prueba social</span>
-          <h2 className="section-title">Resultados que respaldan la propuesta</h2>
+          <span className="section-label">{section.sectionLabel}</span>
+          <h2 className="section-title">{section.title}</h2>
         </Reveal>
 
         <ul className="social-proof__metrics" aria-label="Métricas del sector">
@@ -97,7 +101,7 @@ export default function SocialProof() {
         <Reveal direction="scale" delay={0.05}>
           <figure className="social-proof__photo">
             <img
-              src="/images/sections/testimonios.jpg"
+              src={siteImages.testimonios}
               alt="Grupo de turistas felices en un destino natural"
               width={1200}
               height={400}

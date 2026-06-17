@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import './MagneticButton.css';
 
@@ -6,8 +7,11 @@ export default function MagneticButton({
   children,
   className = '',
   href,
+  to,
   onClick,
   type = 'button',
+  disabled = false,
+  newTab = false,
 }) {
   const ref = useRef(null);
   const shouldReduceMotion = useReducedMotion();
@@ -30,8 +34,30 @@ export default function MagneticButton({
     className: `magnetic-btn ${className}`.trim(),
     onMouseMove: handleMouseMove,
     onMouseLeave: handleMouseLeave,
-    whileTap: shouldReduceMotion ? undefined : { scale: 0.98 },
+    whileTap: shouldReduceMotion || disabled ? undefined : { scale: 0.98 },
+    disabled,
   };
+
+  if (to) {
+    return (
+      <motion.div
+        ref={ref}
+        className="magnetic-btn-wrap"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+      >
+        <Link
+          to={to}
+          onClick={onClick}
+          className={`magnetic-btn ${className}`.trim()}
+          {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          {children}
+        </Link>
+      </motion.div>
+    );
+  }
 
   if (href) {
     return (

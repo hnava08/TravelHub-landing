@@ -60,6 +60,56 @@ export const heroItem = {
   },
 };
 
+export const fadeItem = {
+  hidden: { opacity: 1, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: easeOut },
+  },
+};
+
+export const slideItem = {
+  hidden: { opacity: 0, x: -20 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.45, ease: easeOut },
+  },
+};
+
+export const appPageTransition = {
+  initial: { opacity: 1, y: 20 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: easeOut },
+  },
+  exit: {
+    opacity: 1,
+    y: -8,
+    transition: { duration: 0.2, ease: easeOut },
+  },
+};
+
+export const scaleItem = {
+  hidden: { opacity: 0, scale: 0.92 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.45, ease: easeOut },
+  },
+};
+
+export const popIn = {
+  hidden: { opacity: 1, scale: 0.94 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { type: 'spring', stiffness: 380, damping: 22 },
+  },
+};
+
 export const modalOverlay = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { duration: 0.25 } },

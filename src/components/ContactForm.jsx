@@ -1,18 +1,21 @@
 import { motion } from 'framer-motion';
+import { useI18n } from '../context/I18nContext';
 import { useEffect, useState } from 'react';
 import Modal from './Modal';
 import Footer from './Footer';
 import MagneticButton from './MagneticButton';
 import Reveal from './Reveal';
+import { siteImages } from '../config/siteImages';
 import './ContactForm.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const PLAN_LABELS = {
-  freemium: 'Freemium — Turista',
-  pro: 'Pro — Operador local',
-  enterprise: 'Enterprise — DMO',
-};
+import { PLAN_NAMES, PLAN_ROLES, saveLead } from '../utils/planStorage';
+
+function formatPlanLabel(planId) {
+  if (!planId || !PLAN_NAMES[planId]) return '';
+  return `${PLAN_NAMES[planId]} · ${PLAN_ROLES[planId]}`;
+}
 
 const initialForm = {
   nombre: '',
@@ -24,7 +27,7 @@ const initialForm = {
 function consumeStoredPlan() {
   try {
     const stored = sessionStorage.getItem('travelhub-selected-plan');
-    if (stored && PLAN_LABELS[stored]) {
+    if (stored && PLAN_NAMES[stored]) {
       sessionStorage.removeItem('travelhub-selected-plan');
       return stored;
     }
@@ -44,6 +47,8 @@ function getBootstrappedPlan() {
 }
 
 export default function ContactForm() {
+  const { t } = useI18n();
+  const contact = t('landing.contact');
   const [form, setForm] = useState(() => {
     const planId = getBootstrappedPlan();
     return planId ? { ...initialForm, plan: planId } : initialForm;
@@ -52,15 +57,15 @@ export default function ContactForm() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlanLabel, setSelectedPlanLabel] = useState(() => {
     const planId = getBootstrappedPlan();
-    return planId ? PLAN_LABELS[planId] : '';
+    return planId ? formatPlanLabel(planId) : '';
   });
 
   useEffect(() => {
     const onPlanSelect = (event) => {
       const planId = event.detail.plan;
-      if (!planId || !PLAN_LABELS[planId]) return;
+      if (!planId || !PLAN_NAMES[planId]) return;
       setForm((prev) => ({ ...prev, plan: planId }));
-      setSelectedPlanLabel(PLAN_LABELS[planId]);
+      setSelectedPlanLabel(formatPlanLabel(planId));
       setErrors((prev) => ({ ...prev, plan: '' }));
     };
 
@@ -93,7 +98,7 @@ export default function ContactForm() {
     setForm((prev) => ({ ...prev, [name]: value }));
 
     if (name === 'plan') {
-      setSelectedPlanLabel(PLAN_LABELS[value] || '');
+      setSelectedPlanLabel(formatPlanLabel(value) || '');
     }
 
     if (errors[name]) {
@@ -110,6 +115,13 @@ export default function ContactForm() {
       return;
     }
 
+    saveLead({
+      nombre: form.nombre.trim(),
+      email: form.email.trim(),
+      plan: form.plan,
+      mensaje: form.mensaje.trim(),
+    });
+
     setForm(initialForm);
     setSelectedPlanLabel('');
     setErrors({});
@@ -118,19 +130,16 @@ export default function ContactForm() {
 
   return (
     <>
-      <section className="contact" id="registro">
+      <section className="contact" id="contacto">
         <div className="contact__glow" aria-hidden="true" />
         <div className="container contact__grid">
           <Reveal className="contact__info" direction="left">
-            <span className="section-label">Registro</span>
-            <h2 className="section-title">Empieza tu prueba gratis hoy</h2>
-            <p className="section-subtitle">
-              Déjanos tus datos y te contactaremos con acceso anticipado a TravelHub.
-              Sin tarjeta de crédito, sin compromiso.
-            </p>
+            <span className="section-label">{contact.sectionLabel}</span>
+            <h2 className="section-title">{contact.title}</h2>
+            <p className="section-subtitle">{contact.subtitle}</p>
             <figure className="contact__figure">
               <img
-                src="/images/sections/registro.jpg"
+                src={siteImages.registro}
                 alt="Horizonte urbano de destino turístico al atardecer"
                 width={600}
                 height={400}
@@ -211,9 +220,9 @@ export default function ContactForm() {
                   aria-describedby={errors.plan ? 'plan-error' : undefined}
                 >
                   <option value="">Selecciona un plan</option>
-                  <option value="freemium">Freemium — Turista</option>
-                  <option value="pro">Pro — Operador local</option>
-                  <option value="enterprise">Enterprise — DMO</option>
+                  <option value="freemium">Freemium · Turista</option>
+                  <option value="pro">Pro · Operador local</option>
+                  <option value="enterprise">Enterprise · DMO</option>
                 </select>
                 {errors.plan && (
                   <span id="plan-error" className="form-error" role="alert">
